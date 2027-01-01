@@ -147,12 +147,19 @@
     position:relative;display:grid;place-items:center;padding:34px 22px 26px;
     background:radial-gradient(240px 200px at 50% 46%,var(--tint,rgba(168,200,236,.16)),transparent 72%),#101016;
   }
-  .card .art img{
-    width:min(230px,72%);aspect-ratio:1;object-fit:cover;border-radius:50%;
+  /* the source screenshots carry a pale anti-aliased rim where the
+     dial meets the white corners; zooming the image a touch inside
+     the circular mask pushes that rim out of sight */
+  .card .art .dial-img{
+    display:block;width:min(230px,72%);aspect-ratio:1;border-radius:50%;
+    overflow:hidden;background:#000;
     box-shadow:0 22px 44px rgba(0,0,0,.55),0 0 0 6px #1d1d25,0 0 0 7px #2e2e38;
-    transition:transform .35s;
   }
-  .card:hover .art img{transform:scale(1.035)}
+  .card .art .dial-img img{
+    width:100%;height:100%;object-fit:cover;
+    transform:scale(1.045);transition:transform .35s;
+  }
+  .card:hover .art .dial-img img{transform:scale(1.08)}
   .badge{
     position:absolute;top:16px;left:16px;padding:5px 10px;border-radius:6px;
     background:var(--cream);color:#171510;font-size:11px;font-weight:800;letter-spacing:.08em;
@@ -488,7 +495,7 @@ WORKS.forEach(function(w){
   a.innerHTML =
     '<div class="art" style="--tint:' + w.tint + '">' +
       '<span class="badge">' + w.badge + '</span>' +
-      '<img src="' + w.img + '" alt="' + w.name + ' 워치페이스" loading="lazy">' +
+      '<span class="dial-img"><img src="' + w.img + '" alt="' + w.name + ' 워치페이스" loading="lazy"></span>' +
     '</div>' +
     '<div class="body">' +
       '<h3>' + w.name + '</h3>' +
